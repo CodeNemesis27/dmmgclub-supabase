@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin · Masterguide Davao Mission</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+  :root {
+    --bg:#F2F5F9; --surface:#fff; --surface-2:#E7ECF4; --fg:#0F1D36; --muted:#51607A; --line:#D2DAE6;
+    --gold:#E2A71B; --gold-ink:#7C5300; --on-gold:#101A30; --navy:#0B1730; --danger:#B3261E;
+    --shadow:0 1px 2px rgba(15,29,54,.06),0 10px 28px rgba(15,29,54,.09);
+    --display:'Big Shoulders Display','Arial Narrow',sans-serif;
+    --body:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#09111F; --surface:#101C33; --surface-2:#17263F; --fg:#EAF0F9; --muted:#9AAAC4; --line:#233555; --gold-ink:#F0BC3F; --danger:#FF8A80; --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.38); }
+  }
+  *,*::before,*::after { box-sizing:border-box; }
+  html { color-scheme: light dark; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:400 16px/1.55 var(--body); }
+  [hidden] { display:none !important; }
+  .wrap { width:min(1100px,100% - 32px); margin-inline:auto; }
+
+  header { background:var(--navy); color:#EEF2F8; border-bottom:4px solid var(--gold); }
+  header .wrap { display:flex; align-items:center; justify-content:space-between; gap:16px; padding-block:14px; }
+  .brand { font:800 24px/1 var(--display); letter-spacing:.02em; text-transform:uppercase; }
+  .brand small { display:block; font:500 11px/1.3 var(--body); letter-spacing:.14em; color:#A5B4CE; }
+  .hdr-actions { display:flex; gap:10px; align-items:center; }
+  .hdr-actions a { color:#A5B4CE; font-size:14px; text-decoration:none; }
+  .hdr-actions a:hover { color:#fff; }
+
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:10px 16px; border-radius:10px; border:1px solid var(--line); background:var(--surface); color:var(--fg); font:600 14px/1 var(--body); cursor:pointer; }
+  .btn:hover { background:var(--surface-2); }
+  .btn:disabled { opacity:.6; cursor:not-allowed; }
+  .btn-gold { background:var(--gold); border-color:var(--gold); color:var(--on-gold); }
+  .btn-gold:hover { filter:brightness(1.06); background:var(--gold); }
+  .btn-danger { color:var(--danger); }
+  .btn-sm { padding:7px 11px; font-size:13px; }
+  header .btn { background:transparent; color:#EEF2F8; border-color:rgba(238,242,248,.3); }
+
+  :focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
+
+  .card { background:var(--surface); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); }
+
+  /* login */
+  .login { width:min(420px,100% - 32px); margin:64px auto; padding:28px; }
+  .login h1 { margin:0 0 4px; font:900 34px/1 var(--display); text-transform:uppercase; }
+  .login p { margin:0 0 20px; color:var(--muted); }
+
+  label { display:block; font:600 13px/1.2 var(--body); margin-bottom:6px; }
+  input[type=text],input[type=email],input[type=password],input[type=date],input[type=search],select,textarea {
+    width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--line); background:var(--bg); color:var(--fg); font:400 15px/1.4 var(--body);
+  }
+  textarea { resize:vertical; min-height:72px; }
+  .field { margin-bottom:14px; }
+  .msg { margin:12px 0 0; padding:10px 12px; border-radius:10px; font-size:14px; background:var(--surface-2); }
+  .msg.err { color:var(--danger); border:1px solid var(--danger); background:transparent; }
+  .msg.ok { border:1px solid var(--gold); }
+
+  /* toolbar + table */
+  .bar { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; margin:28px 0 14px; }
+  .bar h1 { margin:0; font:900 36px/1 var(--display); text-transform:uppercase; }
+  .bar h1 span { color:var(--muted); font:500 14px var(--body); text-transform:none; margin-left:8px; }
+  .bar .tools { display:flex; gap:10px; flex-wrap:wrap; }
+  .bar input[type=search] { width:240px; }
+  .table-wrap { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; min-width:720px; }
+  th,td { text-align:left; padding:12px 14px; border-bottom:1px solid var(--line); vertical-align:middle; }
+  th { font:600 12px/1.2 var(--body); letter-spacing:.08em; text-transform:uppercase; color:var(--muted); background:var(--surface-2); }
+  tr:last-child td { border-bottom:0; }
+  td.person { display:flex; align-items:center; gap:12px; min-width:220px; }
+  td.act { white-space:nowrap; text-align:right; }
+  td.act .btn + .btn { margin-left:6px; }
+  .av { width:42px; height:42px; border-radius:50%; flex:none; overflow:hidden; display:grid; place-items:center; background:linear-gradient(135deg,#17335F,#1B6B78); color:#EEF2F8; font:800 16px var(--display); letter-spacing:.04em; }
+  .av img { width:100%; height:100%; object-fit:cover; display:block; }
+  .empty { padding:36px 16px; text-align:center; color:var(--muted); }
+
+  /* dialog */
+  dialog { border:0; border-radius:18px; padding:0; width:min(560px,100% - 24px); background:var(--surface); color:var(--fg); box-shadow:var(--shadow); }
+  dialog::backdrop { background:rgba(9,17,31,.6); }
+  .dlg-head { display:flex; justify-content:space-between; align-items:center; padding:18px 22px; border-bottom:1px solid var(--line); }
+  .dlg-head h2 { margin:0; font:900 26px/1 var(--display); text-transform:uppercase; }
+  .dlg-body { padding:20px 22px 8px; max-height:70vh; overflow:auto; }
+  .dlg-foot { display:flex; justify-content:flex-end; gap:10px; padding:14px 22px 20px; }
+  .row2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:520px) { .row2 { grid-template-columns:1fr; } .bar input[type=search] { width:100%; } }
+  .photo-row { display:flex; align-items:center; gap:14px; margin-bottom:14px; }
+  .photo-row .av { width:64px; height:64px; font-size:24px; }
+  .photo-row .ctl { display:flex; flex-direction:column; gap:8px; align-items:flex-start; }
+  .hint { color:var(--muted); font-size:12.5px; margin:2px 0 0; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand">Masterguide Admin<small>Davao Mission</small></div>
+    <div class="hdr-actions">
+      <a href="../" target="_blank" rel="noopener">View site</a>
+      <button class="btn btn-sm" id="signOut" type="button" hidden>Sign out</button>
+    </div>
+  </div>
+</header>
+
+<!-- SETUP WARNING -->
+<main class="wrap" id="setup" hidden>
+  <div class="card login">
+    <h1>Setup needed</h1>
+    <p>Open <code>js/supabase-config.js</code> and fill in your Supabase project URL and anon key, then reload this page.</p>
+  </div>
+</main>
+
+<!-- LOGIN -->
+<main id="loginView" hidden>
+  <form class="card login" id="loginForm" autocomplete="on">
+    <h1>Sign in</h1>
+    <p>Admins only. Use the account created in Supabase → Authentication.</p>
+    <div class="field"><label for="email">Email</label><input id="email" type="email" required autocomplete="username"></div>
+    <div class="field"><label for="password">Password</label><input id="password" type="password" required autocomplete="current-password"></div>
+    <button class="btn btn-gold" id="loginBtn" type="submit" style="width:100%">Sign in</button>
+    <p class="msg err" id="loginErr" hidden></p>
+  </form>
+</main>
+
+<!-- APP -->
+<main class="wrap" id="appView" hidden>
+  <div class="bar">
+    <h1>Members <span id="count"></span></h1>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Search name, role or address" aria-label="Search members">
+      <button class="btn btn-gold" id="addBtn" type="button">+ Add member</button>
+    </div>
+  </div>
+  <p class="msg" id="flash" role="status" hidden></p>
+  <div class="card table-wrap">
+    <table>
+      <thead><tr><th>Member</th><th>Role</th><th>Birthdate</th><th>Address</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="empty" id="empty" hidden></p>
+  </div>
+  <div style="height:48px"></div>
+</main>
+
+<!-- ADD / EDIT -->
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <form id="form" method="dialog" novalidate>
+    <div class="dlg-head">
+      <h2 id="dlgTitle">Add member</h2>
+      <button class="btn btn-sm" type="button" id="dlgX" aria-label="Close">✕</button>
+    </div>
+    <div class="dlg-body">
+      <div class="photo-row">
+        <span class="av" id="pvAv"></span>
+        <div class="ctl">
+          <input id="photo" type="file" accept="image/png,image/jpeg,image/webp" aria-label="Upload photo">
+          <button class="btn btn-sm" type="button" id="clearPhoto">Remove photo</button>
+          <p class="hint">PNG, JPG or WebP, up to 2 MB.</p>
+        </div>
+      </div>
+      <div class="field"><label for="fName">Full name</label><input id="fName" type="text" required></div>
+      <div class="row2">
+        <div class="field"><label for="fRole">Role</label><input id="fRole" type="text" placeholder="e.g. Club Director"></div>
+        <div class="field"><label for="fDob">Birthdate</label><input id="fDob" type="date"></div>
+      </div>
+      <div class="field"><label for="fAddr">Address</label><textarea id="fAddr" placeholder="Purok, Barangay, City"></textarea></div>
+      <p class="msg err" id="formErr" hidden></p>
+    </div>
+    <div class="dlg-foot">
+      <button class="btn" type="button" id="cancelBtn">Cancel</button>
+      <button class="btn btn-gold" type="submit" id="saveBtn">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="../js/supabase-config.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (s) { return document.querySelector(s); };
+  var BUCKET = 'member-avatars';
+  var TABLE = (typeof MEMBERS_TABLE === 'string' && MEMBERS_TABLE) || 'members';
+  var MAX_BYTES = 2 * 1024 * 1024;
+
+  var configured = typeof SUPABASE_URL === 'string' && /^https:\/\/.+\.supabase\.co/.test(SUPABASE_URL) &&
+                   typeof SUPABASE_ANON_KEY === 'string' && SUPABASE_ANON_KEY.indexOf('YOUR-') !== 0;
+  if (!configured || !window.supabase) { $('#setup').hidden = false; return; }
+
+  var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  var rows = [], editing = null, avatarUrl = '', previewUrl = '';
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function initials(n) { var p = String(n || '?').trim().split(/\s+/); return ((p[0] || '?')[0] + (p.length > 1 ? p[p.length - 1][0] : '')).toUpperCase(); }
+  function fmtDate(v) {
+    if (!v) return '—';
+    var p = String(v).slice(0, 10).split('-');
+    var d = new Date(+p[0], +p[1] - 1, +p[2]);
+    return isNaN(d) ? esc(v) : d.toLocaleDateString('en-PH', { year: 'numeric', month: 'long', day: 'numeric' });
+  }
+  function avatarHtml(name, url) {
+    return url ? '<img src="' + esc(url) + '" alt="" loading="lazy" onerror="this.remove()">' : '';
+  }
+  function setAv(el, name, url) {
+    el.innerHTML = '';
+    el.textContent = initials(name);
+    if (url) {
+      var img = new Image(); img.alt = '';
+      img.onload = function () { el.textContent = ''; el.appendChild(img); };
+      img.src = url;
+    }
+  }
+  function flash(msg, isErr) {
+    var f = $('#flash'); f.textContent = msg; f.hidden = !msg;
+    f.className = 'msg ' + (isErr ? 'err' : 'ok');
+    if (msg && !isErr) setTimeout(function () { if (f.textContent === msg) f.hidden = true; }, 3500);
+  }
+
+  /* ---------- auth ---------- */
+  function render(session) {
+    $('#loginView').hidden = !!session;
+    $('#appView').hidden = !session;
+    $('#signOut').hidden = !session;
+    if (session) load();
+  }
+  sb.auth.getSession().then(function (r) { render(r.data.session); });
+  sb.auth.onAuthStateChange(function (ev, session) { if (ev === 'SIGNED_IN' || ev === 'SIGNED_OUT') render(session); });
+
+  $('#loginForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var btn = $('#loginBtn'), err = $('#loginErr');
+    err.hidden = true; btn.disabled = true; btn.textContent = 'Signing in…';
+    sb.auth.signInWithPassword({ email: $('#email').value.trim(), password: $('#password').value })
+      .then(function (r) {
+        if (r.error) { err.textContent = r.error.message; err.hidden = false; }
+      })
+      .finally(function () { btn.disabled = false; btn.textContent = 'Sign in'; });
+  });
+  $('#signOut').addEventListener('click', function () { sb.auth.signOut(); });
+
+  /* ---------- list ---------- */
+  function load() {
+    $('#empty').hidden = false; $('#empty').textContent = 'Loading…';
+    sb.from(TABLE).select('id,name,role,birthdate,avatar,address').order('name', { ascending: true })
+      .then(function (r) {
+        if (r.error) { flash('Could not load members: ' + r.error.message, true); rows = []; }
+        else rows = r.data || [];
+        draw();
+      });
+  }
+  function draw() {
+    var q = $('#q').value.trim().toLowerCase();
+    var list = rows.map(function (m, i) { return { m: m, i: i }; }).filter(function (x) {
+      return !q || (x.m.name + ' ' + x.m.role + ' ' + x.m.address).toLowerCase().indexOf(q) !== -1;
+    });
+    $('#count').textContent = rows.length === 1 ? '1 member' : rows.length + ' members';
+    $('#rows').innerHTML = list.map(function (x) {
+      var m = x.m;
+      return '<tr><td class="person"><span class="av">' + (m.avatar ? avatarHtml(m.name, m.avatar) : esc(initials(m.name))) + '</span><b>' + esc(m.name) + '</b></td>' +
+        '<td>' + esc(m.role || '—') + '</td><td>' + fmtDate(m.birthdate) + '</td><td>' + esc(m.address || '—') + '</td>' +
+        '<td class="act"><button class="btn btn-sm" data-edit="' + x.i + '" type="button">Edit</button>' +
+        '<button class="btn btn-sm btn-danger" data-del="' + x.i + '" type="button">Delete</button></td></tr>';
+    }).join('');
+    // initials fallback when an image fails to load
+    document.querySelectorAll('#rows .av').forEach(function (av, n) {
+      if (!av.firstChild) av.textContent = initials(list[n].m.name);
+      var img = av.querySelector('img');
+      if (img) img.addEventListener('error', function () { av.textContent = initials(list[n].m.name); });
+    });
+    var empty = $('#empty');
+    empty.hidden = list.length > 0;
+    empty.textContent = rows.length ? 'No members match that search.' : 'No members yet. Click “Add member” to create the first one.';
+  }
+  $('#q').addEventListener('input', draw);
+  $('#rows').addEventListener('click', function (e) {
+    var ed = e.target.closest('[data-edit]'), del = e.target.closest('[data-del]');
+    if (ed) openForm(rows[+ed.dataset.edit]);
+    if (del) remove(rows[+del.dataset.del]);
+  });
+
+  /* ---------- form ---------- */
+  var dlg = $('#dlg');
+  function updatePreview() { setAv($('#pvAv'), $('#fName').value, previewUrl || avatarUrl); }
+  function openForm(m) {
+    editing = m || null; previewUrl = ''; avatarUrl = m && m.avatar ? m.avatar : '';
+    $('#dlgTitle').textContent = m ? 'Edit member' : 'Add member';
+    $('#fName').value = m ? m.name || '' : '';
+    $('#fRole').value = m ? m.role || '' : '';
+    $('#fDob').value = m && m.birthdate ? String(m.birthdate).slice(0, 10) : '';
+    $('#fAddr').value = m ? m.address || '' : '';
+    $('#photo').value = ''; $('#formErr').hidden = true;
+    updatePreview();
+    dlg.showModal();
+    $('#fName').focus();
+  }
+  $('#addBtn').addEventListener('click', function () { openForm(null); });
+  $('#dlgX').addEventListener('click', function () { dlg.close(); });
+  $('#cancelBtn').addEventListener('click', function () { dlg.close(); });
+  $('#fName').addEventListener('input', updatePreview);
+  $('#photo').addEventListener('change', function () {
+    var f = this.files[0], err = $('#formErr');
+    err.hidden = true;
+    if (!f) { previewUrl = ''; updatePreview(); return; }
+    if (!/^image\/(png|jpeg|webp)$/.test(f.type)) { err.textContent = 'Please choose a PNG, JPG or WebP image.'; err.hidden = false; this.value = ''; return; }
+    if (f.size > MAX_BYTES) { err.textContent = 'That image is over 2 MB. Please choose a smaller one.'; err.hidden = false; this.value = ''; return; }
+    previewUrl = URL.createObjectURL(f); updatePreview();
+  });
+  $('#clearPhoto').addEventListener('click', function () { $('#photo').value = ''; previewUrl = ''; avatarUrl = ''; updatePreview(); });
+
+  function uploadPhoto(file) {
+    var ext = file.type === 'image/png' ? 'png' : file.type === 'image/webp' ? 'webp' : 'jpg';
+    var name = (window.crypto && crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2)) + '.' + ext;
+    return sb.storage.from(BUCKET).upload(name, file, { contentType: file.type, cacheControl: '3600', upsert: false })
+      .then(function (r) {
+        if (r.error) throw r.error;
+        return sb.storage.from(BUCKET).getPublicUrl(name).data.publicUrl;
+      });
+  }
+
+  $('#form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var err = $('#formErr'), btn = $('#saveBtn'), name = $('#fName').value.trim();
+    err.hidden = true;
+    if (!name) { err.textContent = 'Please enter the member’s name.'; err.hidden = false; $('#fName').focus(); return; }
+    btn.disabled = true; btn.textContent = 'Saving…';
+    var file = $('#photo').files[0];
+    var step = file ? uploadPhoto(file) : Promise.resolve(avatarUrl || null);
+    step.then(function (avatar) {
+      var payload = {
+        name: name,
+        role: $('#fRole').value.trim() || null,
+        birthdate: $('#fDob').value || null,
+        address: $('#fAddr').value.trim() || null,
+        avatar: avatar || null
+      };
+      var req = editing ? sb.from(TABLE).update(payload).eq('id', editing.id) : sb.from(TABLE).insert(payload);
+      return req.then(function (r) { if (r.error) throw r.error; });
+    }).then(function () {
+      dlg.close();
+      flash(editing ? 'Member updated.' : 'Member added.');
+      load();
+    }).catch(function (ex) {
+      err.textContent = 'Could not save: ' + (ex && ex.message ? ex.message : 'unknown error');
+      err.hidden = false;
+    }).finally(function () { btn.disabled = false; btn.textContent = 'Save'; });
+  });
+
+  function remove(m) {
+    if (!m) return;
+    if (!window.confirm('Delete ' + (m.name || 'this member') + '?\n\nTheir printed QR code will stop working. This cannot be undone.')) return;
+    sb.from(TABLE).delete().eq('id', m.id).then(function (r) {
+      if (r.error) flash('Could not delete: ' + r.error.message, true);
+      else { flash('Member deleted.'); load(); }
+    });
+  }
+})();
+</script>
+</body>
+</html>
