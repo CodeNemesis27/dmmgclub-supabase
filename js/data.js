@@ -9,7 +9,7 @@ var MEMBERS = [];
 
   function configured() {
     return typeof SUPABASE_URL === 'string' && /^https:\/\/.+\.supabase\.co/.test(SUPABASE_URL) &&
-           typeof SUPABASE_ANON_KEY === 'string' && SUPABASE_ANON_KEY.indexOf('YOUR-') !== 0;
+      typeof SUPABASE_ANON_KEY === 'string' && SUPABASE_ANON_KEY.indexOf('YOUR-') !== 0;
   }
 
   function toMember(r) {
@@ -19,7 +19,8 @@ var MEMBERS = [];
       role: r.role || '',
       dob: r.birthdate ? String(r.birthdate).slice(0, 10) : '',
       photo: r.avatar || '',
-      address: r.address || ''
+      address: r.address || '',
+      credentials: r.credentials || ''
     };
   }
 
@@ -33,13 +34,17 @@ var MEMBERS = [];
       return;
     }
     say('Loading members…');
-    var url = SUPABASE_URL.replace(/\/+$/, '') + '/rest/v1/' + encodeURIComponent(MEMBERS_TABLE) +
-      '?select=id,name,role,birthdate,avatar,address&order=name.asc';
-    fetch(url, { headers: { apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + SUPABASE_ANON_KEY } })
-      .then(function (res) {
+    var base = SUPABASE_URL.replace(/\/+$/, '') + '/rest/v1/' + encodeURIComponent(MEMBERS_TABLE) + '?order=name.asc&select=';
+    var headers = { apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + SUPABASE_ANON_KEY };
+    function get(cols) {
+      return fetch(base + cols, { headers: headers }).then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         return res.json();
-      })
+      });
+    }
+    // If the "credentials" column has not been added yet, still show the members without it.
+    get('id,name,role,birthdate,avatar,address,credentials')
+      .catch(function () { return get('id,name,role,birthdate,avatar,address'); })
       .then(function (rows) {
         var list = rows.map(toMember);
         whenReady(function () { say(''); window.MG.setMembers(list); });

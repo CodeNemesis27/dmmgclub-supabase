@@ -212,6 +212,7 @@
     $('#qrHint').textContent = inViewer ? 'Press and hold the QR code to save the image, or take a screenshot to print it.' : '';
     $('#printBtn').hidden = $('#saveBtn').hidden = inViewer || !png;
     $('#copyBtn').textContent = 'Copy link';
+    $('#credBtn').hidden = !m.credentials;
     dlg.dataset.idx = idx;
   }
   function openMember(idx, trigger) {
@@ -237,6 +238,16 @@
     catch (e) { done(false); }
   });
   $('#printBtn').addEventListener('click', function () { window.print(); });
+  $('#credBtn').addEventListener('click', function () {
+    var m = MEMBERS[+dlg.dataset.idx];
+    if (!m || !m.credentials) return;
+    // ?download=<file name> makes Supabase Storage send the PDF as a download instead of opening it
+    var fname = (String(m.name).trim().replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'member') + '-credentials.pdf';
+    var href = m.credentials.replace(/[?#].*$/, '') + '?download=' + encodeURIComponent(fname);
+    var a = document.createElement('a');
+    a.href = href; a.rel = 'noopener'; a.download = fname;
+    document.body.appendChild(a); a.click(); a.remove();
+  });
   $('#saveBtn').addEventListener('click', function () {
     var m = MEMBERS[+dlg.dataset.idx], a = document.createElement('a');
     a.href = $('#dlgQr').src; a.download = 'masterguide-qr-' + m.id + '.png';
