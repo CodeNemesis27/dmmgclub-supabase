@@ -53,7 +53,7 @@
   /* ---------- QR codes and member links ---------- */
   var inViewer = !!window.claude; // the preview frame blocks printing and downloads
   function baseUrl() { return SITE_URL || (location.origin + location.pathname); }
-  function memberUrl(m) { return baseUrl().replace(/#.*$/, '') + '#member-' + encodeURIComponent(m.id); }
+  function memberUrl(m) { return baseUrl().replace(/[?#].*$/, '') + '?member=' + encodeURIComponent(m.id); }
   function qrDataUrl(text, target) {
     if (typeof qrcode !== 'function') return '';
     var qr = qrcode(0, 'M'); qr.addData(text); qr.make();
@@ -160,16 +160,16 @@
       li.style.setProperty('--i', pos);
       li.innerHTML =
         '<button class="card" type="button" data-idx="' + idx + '">' +
-          '<span class="avatar"></span>' +
-          '<span>' +
-            '<span class="role">' + esc(m.role) + '</span>' +
-            '<span class="name">' + esc(m.name) + '</span>' +
-            '<span class="meta">' +
-              '<span class="k">Born</span><span>' + esc(fmtDate(m.dob)) + '</span>' +
-              '<span class="k">Address</span><span>' + esc(m.address || '—') + '</span>' +
-            '</span>' +
-          '</span>' +
-          '<span class="go" aria-hidden="true">' + ICON_GO + '</span>' +
+        '<span class="avatar"></span>' +
+        '<span>' +
+        '<span class="role">' + esc(m.role) + '</span>' +
+        '<span class="name">' + esc(m.name) + '</span>' +
+        '<span class="meta">' +
+        '<span class="k">Born</span><span>' + esc(fmtDate(m.dob)) + '</span>' +
+        '<span class="k">Address</span><span>' + esc(m.address || '—') + '</span>' +
+        '</span>' +
+        '</span>' +
+        '<span class="go" aria-hidden="true">' + ICON_GO + '</span>' +
         '</button>';
       $('.avatar', li).appendChild(portrait(m, idx, 'Portrait of ' + m.name));
       grid.appendChild(li);
@@ -181,6 +181,7 @@
   }
 
   function applySearch() {
+    var st = $('#status'); if (st && MEMBERS.length) st.hidden = true;
     var q = search.value.trim().toLowerCase();
     visible = [];
     MEMBERS.forEach(function (m, i) {
@@ -216,7 +217,7 @@
   function openMember(idx, trigger) {
     lastFocus = trigger || null;
     fillDialog(idx);
-    try { history.replaceState(null, '', '#member-' + encodeURIComponent(MEMBERS[idx].id)); } catch (e) {}
+    try { history.replaceState(null, '', location.pathname + '?member=' + encodeURIComponent(MEMBERS[idx].id)); } catch (e) { }
     if (!dlg.open) {
       if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
       document.documentElement.classList.add('lock');
@@ -243,7 +244,7 @@
   });
   dlg.addEventListener('close', function () {
     document.documentElement.classList.remove('lock');
-    try { if (location.hash.indexOf('#member-') === 0) history.replaceState(null, '', '#members'); } catch (e) {}
+    try { if (requestedMemberId() !== null) history.replaceState(null, '', location.pathname + '#members'); } catch (e) { }
     if (lastFocus && document.contains(lastFocus)) lastFocus.focus();
   });
 
@@ -267,7 +268,7 @@
       e.preventDefault();
       var name = a.dataset.viewLink;
       show(name);
-      try { if (location.hash !== '#' + name) history.replaceState(null, '', '#' + name); } catch (err) {}
+      try { history.replaceState(null, '', location.pathname + '#' + name); } catch (err) { }
       return;
     }
     var s = e.target.closest('a[data-scroll]');
@@ -277,15 +278,28 @@
       if (t) t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
     }
   });
+  function requestedMemberId() {
+    var q = /[?&]member=([^&#]*)/.exec(location.search), raw = null;
+    if (q) raw = q[1];
+    else if (location.hash.indexOf('#member-') === 0) raw = location.hash.slice(8);
+    if (raw === null || raw === '') return null;
+    try { return decodeURIComponent(raw); } catch (e) { return raw; }
+  }
+  function memberNotFound() {
+    var st = $('#status'); if (!st) return;
+    st.textContent = 'That QR code does not match a current member. Browse the roster below to find them.';
+    st.hidden = false;
+  }
   function route() {
-    var h = location.hash.replace('#', '');
-    if (h.indexOf('member-') === 0) {
+    var id = requestedMemberId();
+    if (id !== null) {
       show('members');
-      var idx = indexOfId(decodeURIComponent(h.slice(7)));
+      var idx = indexOfId(id);
       if (idx > -1) openMember(idx, null);
+      else if (MEMBERS.length) memberNotFound();
       return;
     }
-    show(h);
+    show(location.hash.replace('#', ''));
   }
   window.addEventListener('hashchange', route);
 
@@ -296,7 +310,7 @@
     search.value = '';
     runStats();
     renderGrid();
-    if (location.hash.indexOf('#member-') === 0) route();
+    if (requestedMemberId() !== null) route();
   }
   window.MG = { setMembers: setMembers };
 
