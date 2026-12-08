@@ -9,4 +9,4 @@ var MEMBERS_TABLE = 'members';
 
 /* Address the QR codes point to. Printed QR codes keep working as long as this
    address stays the same, so use your final live address. */
-var SITE_URL = 'https://dm-mgclub-supabase.vercel.app/';
+var SITE_URL = 'https://dmmgclub-supabase.vercel.app/';
